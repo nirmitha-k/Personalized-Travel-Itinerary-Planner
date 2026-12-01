@@ -25,15 +25,11 @@ Each day object must have exactly these keys:
 
 
 def _provider() -> str | None:
-    if settings.groq_api_key:
-        return "groq"
-    if settings.anthropic_api_key:
-        return "anthropic"
-    return None
+    return "groq" if settings.groq_api_key else None
 
 
 def _model() -> str:
-    return settings.groq_model if _provider() == "groq" else settings.ai_model
+    return settings.groq_model
 
 
 def _trip_brief(trip: dict) -> str:
@@ -97,19 +93,8 @@ def _call_groq(prompt: str, max_tokens: int) -> str:
     return r.json()["choices"][0]["message"]["content"]
 
 
-def _call_anthropic(prompt: str, max_tokens: int) -> str:
-    from anthropic import Anthropic
-
-    client = Anthropic(api_key=settings.anthropic_api_key)
-    resp = client.messages.create(
-        model=settings.ai_model, max_tokens=max_tokens, system=SYSTEM,
-        messages=[{"role": "user", "content": prompt}],
-    )
-    return resp.content[0].text
-
-
 def _ask(prompt: str, max_tokens: int):
-    call = _call_groq if _provider() == "groq" else _call_anthropic
+    call = _call_groq
     last = None
     for _ in range(2):  # one retry on malformed output
         try:
