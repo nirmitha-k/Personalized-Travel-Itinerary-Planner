@@ -1,0 +1,7 @@
+fastapi>=0.115
+uvicorn[standard]>=0.34
+pydantic[email]>=2.12
+pydantic-settings>=2.7
+supabase>=2.11
+bcrypt>=4.2
+PyJWT>=2.10
