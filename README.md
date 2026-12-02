@@ -2,6 +2,8 @@
 
 An AI-assisted trip-planning web application built with **React and Vite**, **FastAPI**, and **Supabase PostgreSQL**. Travelers can create trips, generate and refine day-by-day itineraries, save places, and review activity history.
 
+https://personalized-travel-itinerary-plann-alpha.vercel.app/
+
 ## Project structure
 
 ```text
